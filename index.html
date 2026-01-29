@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>EduAdapt AI | Pembelajaran Adaptif</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f4f6f8;
+    }
+    header {
+        background: #1e3a8a;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+    .login-box, .container {
+        width: 90%;
+        max-width: 900px;
+        margin: 40px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+    }
+    button {
+        background: #2563eb;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        margin-top: 15px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .card {
+        background: #f9fafb;
+        padding: 20px;
+        margin-top: 20px;
+        border-radius: 8px;
+    }
+    .levels {
+        display: flex;
+        gap: 15px;
+        margin-top: 10px;
+    }
+    .levels div {
+        flex: 1;
+        background: #e5e7eb;
+        padding: 15px;
+        border-radius: 8px;
+    }
+    footer {
+        background: #1e3a8a;
+        color: white;
+        text-align: center;
+        padding: 10px;
+        margin-top: 40px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>EduAdapt AI</h1>
+    <p>Platform Pembelajaran Adaptif Berbasis Teknologi</p>
+</header>
+
+<!-- LOGIN -->
+<div class="login-box" id="loginBox">
+    <h2>Login Pengguna</h2>
+    <select id="role">
+        <option value="mahasiswa">Mahasiswa</option>
+        <option value="dosen">Dosen</option>
+    </select>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" placeholder="Password">
+    <button onclick="login()">Masuk</button>
+</div>
+
+<!-- DASHBOARD -->
+<div class="container" id="dashboard" style="display:none;">
+    <h2 id="welcomeText"></h2>
+
+    <!-- DOSEN -->
+    <div class="card" id="dosenMenu" style="display:none;">
+        <h3>Dashboard Dosen</h3>
+        <p>Dosen mengelola materi inti, memantau progres mahasiswa, dan mengevaluasi hasil belajar.</p>
+        <ul>
+            <li>Unggah materi kelas utama</li>
+            <li>Lihat progres mahasiswa</li>
+            <li>Validasi hasil evaluasi AI</li>
+        </ul>
+    </div>
+
+    <!-- MAHASISWA -->
+    <div class="card" id="mahasiswaMenu" style="display:none;">
+        <h3>Tes Diagnostik Awal</h3>
+        <p>Tes ini digunakan untuk menentukan jalur pembelajaran adaptif.</p>
+        <button>Mulai Tes</button>
+    </div>
+
+    <div class="card">
+        <h3>Kelas Utama</h3>
+        <p>
+            Seluruh mahasiswa mengikuti kelas utama yang disampaikan dosen.
+            Materi inti bersifat sama dan menjadi dasar pembelajaran lanjutan.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Pembelajaran Adaptif (A–B–C)</h3>
+        <div class="levels">
+            <div>
+                <h4>Kelompok A (Dasar)</h4>
+                <ul>
+                    <li>Video penguatan konsep</li>
+                    <li>Simulasi interaktif</li>
+                    <li>AI Tutor</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Kelompok B (Menengah)</h4>
+                <ul>
+                    <li>Pendalaman materi</li>
+                    <li>Latihan aplikatif</li>
+                    <li>Diskusi terbimbing</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Kelompok C (Lanjutan)</h4>
+                <ul>
+                    <li>Proyek inovatif</li>
+                    <li>Mini riset</li>
+                    <li>Pengembangan ide</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Evaluasi & Penyamaan Kompetensi</h3>
+        <p>
+            Evaluasi dilakukan secara berkala untuk memastikan seluruh mahasiswa
+            mencapai capaian pembelajaran akhir yang sama.
+        </p>
+    </div>
+
+    <button onclick="logout()">Logout</button>
+</div>
+
+<footer>
+    <p>© 2026 EduAdapt AI | Transformasi Pendidikan</p>
+</footer>
+
+<script>
+function login() {
+    const role = document.getElementById("role").value;
+    const username = document.getElementById("username").value;
+
+    if (username === "") {
+        alert("Username tidak boleh kosong");
+        return;
+    }
+
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+
+    if (role === "dosen") {
+        document.getElementById("welcomeText").innerText =
+            "Dashboard Dosen – " + username;
+        document.getElementById("dosenMenu").style.display = "block";
+    } else {
+        document.getElementById("welcomeText").innerText =
+            "Dashboard Mahasiswa – " + username;
+        document.getElementById("mahasiswaMenu").style.display = "block";
+    }
+}
+
+function logout() {
+    location.reload();
+}
+</script>
+
+</body>
+</html>
